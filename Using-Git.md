@@ -4,15 +4,15 @@ Git is a distributed version control system. Everyone who uses git will have a f
 
 "git checkout -b myBranch"
 
-Now, you're in your own local branch. Make all the changes you want. If you feel like your current set of changes was experimental and should be wiped out use this command.
+Now, you're in your own local branch. Make all the changes you want. If you feel like your current set of changes was experimental and should be wiped, here's the command for that.
 
 "git reset --hard"
 
-All change in git must be staged in order to be committed. You can stage all your current files at once using
+All changes in git must be staged in order to be committed. You can stage all your current files at once using:
 
 "git add -A"
 
-or you can stage individual files using
+or you can stage individual files using:
 
 "git add myFilename"
 
@@ -20,15 +20,15 @@ Once you've staged a file, the former "git reset --hard" will no longer reset th
 
 "git reset ."
 
-Once you're happy with your changes in your branch, it's time to commit them. -a adds the files, -m adds a commit message. You can add both of these flags at the same time like this,
+Once you're happy with your changes in your branch, it's time to commit them. -a adds the files, -m adds a commit message. You can add both of these flags at the same time like this using:
 
 "git commit -am 'adding in the autonomous merging system'"
 
-Now, you'll need to push up your "feature" changes for others to review. I think it's a best practice to review your changes before forcing someone else to do that. So, I use a plugin called diffall. Get the plugin here
+Now, you'll need to push up your "feature" changes for others to review. I think it's a best practice to review your changes before forcing someone else to do that. So, I use a plugin called diffall. Get the plugin here:
 
 https://github.com/thenigan/git-diffall
 
-You'll also need a good tool for merging. I prefer Diffmerge by Sourcegear. You can get Diffmerge here.
+You'll also need a good tool for merging. I prefer Diffmerge by Sourcegear. You can get Diffmerge here:
 
 https://sourcegear.com/diffmerge/downloads.php
 
@@ -38,9 +38,7 @@ Ok, now modify your .gitconfig to set diffmerge as your mergetool and TextMate a
 
 [core] editor = mate -w [diff] tool = diffmerge [difftool "diffmerge"] cmd = diffmerge \"$LOCAL\" \"$REMOTE\" [merge] tool = diffmerge [mergetool "diffmerge"] cmd = "diffmerge --merge --result=\"$MERGED\" \"$LOCAL\" \"$(if test -f \"$BASE\"; then echo \"$BASE\"; else echo \"$LOCAL\"; fi)\" \"$REMOTE\""
 
-Ok, now you've set up all of your tools
-
-Now that you've committed, you're in position to merge with other branches. With my teams, we usually use pull requests on github for merges. So, here is what we do. Let's assume two branches "develop" and "feature". If you are working in "feature", you'll need to pull any changes that have gone into "develop".
+Ok, now you've set up all of your tools, and now that you've committed, you're in position to merge with other branches. With my teams, we usually use pull requests on github for merges. So, here is what we do. Let's assume two branches "develop" and "feature". If you are working in "feature", you'll need to pull any changes that have gone into "develop".
 
 "git pull origin develop"
 
@@ -48,11 +46,11 @@ If there were any changes that were automatically merged, TextMate will open up.
 
 If any changes come in that require you to merge them, DiffMerge will open. To learn more about actually merging files is beyond the scope of this document, but you should seek out information if you need it.
 
-Let's assume you had to manually make changes for the merge to succeed. The first thing you should do is open up your IDE and check that the code still compiles. You'd be amazed how often a weird commit breaks the compilation. You'll now need to once again commit your changes. I would write something like this,
+Let's assume you had to manually make changes for the merge to succeed. The first thing you should do is open up your IDE and check that the code still compiles. You'd be amazed how often a weird commit breaks the compilation. You'll now need to once again commit your changes. I would write something like this:
 
 "git commit -am 'merged develop into feature and fixed merge conflicts'"
 
-Now, open up your changes using diffall and look at every file. Look for any code that you wrote quickly and meant to finish later or code that you added in but don't need to go into the final merge. Here are the commands for diffmerge assuming you are on local branch "feature"
+Now, open up your changes using diffall and look at every file. Look for any code that you wrote quickly and meant to finish later or code that you added in but don't need to go into the final merge. Here are the commands for diffmerge assuming you are on local branch "feature":
 
 "git diffall develop" This will open up diffmerge and allow you to view changes.
 
