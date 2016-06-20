@@ -1,5 +1,3 @@
-Welcome to the git-merge-waterfall wiki!
-
 I was asked to write up something about how I use git. If people have questions, I'll edit this post until it feels complete. Well, here I go. If you don't have git installed, on OSX install Xcode which will bring Git along for you. On Windows, go search for git bash and install it.
 
 Git is a distributed version control system. Everyone who uses git will have a full clone of the repository on their local system. Anytime that you work on a feature, you are expected to create your own local branch for your work. Here's the command for that.
